@@ -1,0 +1,117 @@
+:root { color-scheme: light dark; }
+* { box-sizing: border-box; }
+html, body { margin: 0; width: 100%; min-height: 100%; background: transparent; }
+body { overflow: hidden; }
+.scene {
+  position: relative; width: 100%; overflow: hidden; isolation: isolate;
+  background: transparent; line-height: 0;
+}
+.artwork { display: block; width: 100%; height: auto; object-fit: contain; position: relative; z-index: 0; }
+/* Dusk light is staged as a warm source just beyond the upper-left edge,
+   travelling diagonally across the illustration toward the lower-right. */
+.light-wash {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    radial-gradient(ellipse 48% 54% at 7% 0%, rgba(255,224,166,.42), transparent 75%),
+    linear-gradient(126deg, rgba(255,225,171,.22) 0%, rgba(255,222,164,.30) 20%, rgba(255,235,197,.18) 39%, transparent 68%);
+  mix-blend-mode: screen;
+  animation: wash-breathe 12s ease-in-out infinite alternate;
+}
+.beam-field { position: absolute; inset: -24% -18%; z-index: 2; pointer-events: none; overflow: hidden; }
+.sunbeam {
+  position: absolute; top: -30%; height: 165%; transform-origin: 0 0;
+  transform: rotate(32deg); border-radius: 50%; mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent 0%, rgba(255,219,151,.07) 16%, rgba(255,223,166,.30) 38%, rgba(255,244,218,.42) 50%, rgba(255,218,154,.28) 62%, rgba(255,220,160,.025) 84%, transparent 100%);
+  filter: blur(7px); opacity: 1; animation: beam-sway 15s ease-in-out infinite alternate;
+}
+.beam-one { left: 2%; width: 25%; }
+.beam-two { left: 20%; width: 17%; opacity: .88; filter: blur(11px); animation-delay: -5s; animation-duration: 19s; }
+.beam-three { left: 41%; width: 11%; opacity: .66; filter: blur(13px); animation-delay: -9s; animation-duration: 17s; }
+.beam-core {
+  position: absolute; top: -24%; left: 8%; width: 2.5%; height: 155%;
+  transform: rotate(32deg); transform-origin: 0 0; filter: blur(5px); mix-blend-mode: screen;
+  background: linear-gradient(90deg, transparent, rgba(255,244,220,.34), rgba(255,231,184,.42), transparent);
+  opacity: .92; animation: core-breathe 10s ease-in-out infinite alternate;
+}
+.glow-orb {
+  position: absolute; width: clamp(18px, 4.5vw, 48px); aspect-ratio: 1; border-radius: 50%;
+  background: radial-gradient(circle, rgba(255,250,231,.68) 0%, rgba(255,224,164,.38) 22%, rgba(255,214,143,.14) 52%, transparent 72%);
+  filter: blur(1.5px); mix-blend-mode: screen; opacity: .95;
+  animation: orb-pulse 8s ease-in-out infinite alternate;
+}
+.orb-one { left: 14%; top: 18%; }
+.orb-two { left: 38%; top: 48%; width: clamp(12px, 3vw, 30px); animation-delay: -3s; }
+.orb-three { left: 61%; top: 23%; width: clamp(10px, 2.5vw, 26px); animation-delay: -5s; }
+.dust { position: absolute; inset: 0; z-index: 4; pointer-events: none; overflow: hidden; }
+.dust i {
+  position: absolute; left: var(--x); top: var(--y); width: var(--size, 2px); height: var(--size, 2px);
+  border-radius: 50%; background: rgba(255,252,237,1);
+  box-shadow: 0 0 5px 2px rgba(255,236,194,.95), 0 0 13px 3px rgba(255,218,150,.72);
+  opacity: 0; animation: mote-float var(--duration) ease-in-out var(--delay) infinite;
+}
+.dust i:nth-child(1) { --x: 8%; --y: 25%; --duration: 8s; --delay: -2s; --size: 3px; }
+.dust i:nth-child(2) { --x: 16%; --y: 54%; --duration: 10s; --delay: -7s; --size: 4px; }
+.dust i:nth-child(3) { --x: 23%; --y: 14%; --duration: 9s; --delay: -1s; --size: 2px; }
+.dust i:nth-child(4) { --x: 29%; --y: 70%; --duration: 12s; --delay: -5s; --size: 3px; }
+.dust i:nth-child(5) { --x: 36%; --y: 34%; --duration: 11s; --delay: -8s; --size: 4px; }
+.dust i:nth-child(6) { --x: 43%; --y: 80%; --duration: 13s; --delay: -3s; --size: 2px; }
+.dust i:nth-child(7) { --x: 50%; --y: 20%; --duration: 9s; --delay: -6s; --size: 3px; }
+.dust i:nth-child(8) { --x: 56%; --y: 58%; --duration: 11s; --delay: -4s; --size: 4px; }
+.dust i:nth-child(9) { --x: 63%; --y: 37%; --duration: 10s; --delay: -9s; --size: 2px; }
+.dust i:nth-child(10) { --x: 70%; --y: 68%; --duration: 12s; --delay: -2s; --size: 3px; }
+.dust i:nth-child(11) { --x: 77%; --y: 24%; --duration: 9s; --delay: -5s; --size: 3px; }
+.dust i:nth-child(12) { --x: 85%; --y: 51%; --duration: 14s; --delay: -10s; --size: 2px; }
+.dust i:nth-child(13) { --x: 6%; --y: 74%; --duration: 12s; --delay: -6s; --size: 2px; }
+.dust i:nth-child(14) { --x: 20%; --y: 84%; --duration: 10s; --delay: -1s; --size: 3px; }
+.dust i:nth-child(15) { --x: 47%; --y: 9%; --duration: 13s; --delay: -7s; --size: 2px; }
+.dust i:nth-child(16) { --x: 68%; --y: 11%; --duration: 11s; --delay: -3s; --size: 3px; }
+.dust i:nth-child(17) { --x: 92%; --y: 78%; --duration: 12s; --delay: -8s; --size: 3px; }
+.dust i:nth-child(18) { --x: 54%; --y: 89%; --duration: 14s; --delay: -11s; --size: 2px; }
+.dust i:nth-child(19) { --x: 34%; --y: 47%; --duration: 9s; --delay: -4s; --size: 4px; }
+.dust i:nth-child(20) { --x: 74%; --y: 43%; --duration: 11s; --delay: -6s; --size: 2px; }
+.dust i:nth-child(21) { --x: 13%; --y: 9%; --duration: 13s; --delay: -9s; --size: 2px; }
+.dust i:nth-child(22) { --x: 41%; --y: 59%; --duration: 10s; --delay: -2s; --size: 3px; }
+.dust i:nth-child(23) { --x: 61%; --y: 84%; --duration: 12s; --delay: -7s; --size: 2px; }
+.dust i:nth-child(24) { --x: 89%; --y: 16%; --duration: 11s; --delay: -5s; --size: 3px; }
+.dust i:nth-child(25) { --x: 25%; --y: 39%; --duration: 8s; --delay: -4s; --size: 3px; }
+.dust i:nth-child(26) { --x: 81%; --y: 63%; --duration: 13s; --delay: -8s; --size: 4px; }
+.dust i:nth-child(27) { --x: 95%; --y: 38%; --duration: 10s; --delay: -1s; --size: 2px; }
+.dust i:nth-child(28) { --x: 10%; --y: 45%; --duration: 12s; --delay: -6s; --size: 3px; }
+.dust i:nth-child(29) { --x: 59%; --y: 12%; --duration: 9s; --delay: -3s; --size: 2px; }
+.dust i:nth-child(30) { --x: 38%; --y: 91%; --duration: 14s; --delay: -10s; --size: 3px; }
+.dust i:nth-child(31) { --x: 72%; --y: 88%; --duration: 11s; --delay: -5s; --size: 2px; }
+.dust i:nth-child(32) { --x: 4%; --y: 16%; --duration: 12s; --delay: -7s; --size: 3px; }
+@keyframes wash-breathe { from { opacity: .68; } to { opacity: 1; } }
+@keyframes beam-sway { from { margin-left: -1.2%; opacity: .58; } to { margin-left: 1.4%; opacity: 1; } }
+@keyframes core-breathe { from { opacity: .35; } to { opacity: .82; } }
+@keyframes orb-pulse { from { opacity: .22; transform: scale(.82); } to { opacity: .85; transform: scale(1.18); } }
+@keyframes mote-float {
+  0% { opacity: .18; transform: translate3d(-2px, 7px, 0) scale(.7); }
+  35% { opacity: 1; }
+  65% { opacity: .72; }
+  100% { opacity: .18; transform: translate3d(9px, -13px, 0) scale(1.25); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .light-wash, .sunbeam, .beam-core, .glow-orb, .dust i { animation: none; }
+  .light-wash { opacity: .96; } .sunbeam { opacity: .9; } .beam-core { opacity: .82; }
+  .glow-orb { opacity: .72; } .dust i { opacity: .62; }
+}
+
+/* Brighter four-point dusk glints: visible at embed size, but kept off the face. */
+.sparkle-field { position:absolute; inset:0; z-index:5; pointer-events:none; overflow:hidden; }
+.glint { position:absolute; width:var(--g,12px); height:var(--g,12px); opacity:0; animation: glint-twinkle var(--t,5s) ease-in-out var(--d,0s) infinite; }
+.glint::before, .glint::after { content:""; position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); border-radius:100%; background:rgba(255,250,230,.98); box-shadow:0 0 5px 2px rgba(255,231,184,.9), 0 0 13px 4px rgba(255,211,142,.62); }
+.glint::before { width:100%; height:1px; }
+.glint::after { width:1px; height:100%; }
+.glint-one { left:11%; top:21%; --g:17px; --t:5.7s; --d:-1s; }
+.glint-two { left:28%; top:39%; --g:11px; --t:6.8s; --d:-4s; }
+.glint-three { left:47%; top:16%; --g:15px; --t:5.2s; --d:-2s; }
+.glint-four { left:66%; top:31%; --g:10px; --t:7.1s; --d:-5s; }
+.glint-five { left:83%; top:22%; --g:16px; --t:6.1s; --d:-3s; }
+.glint-six { left:19%; top:77%; --g:12px; --t:7.4s; --d:-6s; }
+.glint-seven { left:54%; top:73%; --g:18px; --t:6.4s; --d:-2.5s; }
+.glint-eight { left:76%; top:67%; --g:11px; --t:5.9s; --d:-4.5s; }
+.glint-nine { left:91%; top:49%; --g:14px; --t:7.8s; --d:-1.5s; }
+.glint-ten { left:38%; top:86%; --g:9px; --t:6.6s; --d:-3.5s; }
+@keyframes glint-twinkle { 0%,100% { opacity:.12; transform:scale(.72) rotate(0deg); } 42% { opacity:.95; transform:scale(1.08) rotate(18deg); } 58% { opacity:.55; transform:scale(.9) rotate(28deg); } }
+@media (prefers-reduced-motion: reduce) { .sparkle-field .glint { animation:none; opacity:.65; } }
